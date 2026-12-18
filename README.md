@@ -36,7 +36,7 @@ bundle install
 bundle exec rake redmine:plugins:migrate
 ```
 
-Load the seed data (two roles, a starter list of technologies, and two test users):
+Load the seed data (two roles and a starter list of technologies):
 
 ```sh
 bundle exec rake redmine_techradar:seed
@@ -57,7 +57,7 @@ The seed roles don't include the third permission, `manage_technologies`, which 
 
 ### Test users
 
-For local development the seed also creates a `tech-radar` project and one test user per role, each already assigned to that project. Both share the password `techradar123`:
+In the `development` and `test` environments the seed also creates a `tech-radar` project and one test user per role, each already assigned to that project. Both share the password `techradar123`. The seed never creates them in production:
 
 | Login | Role | Sees |
 | --- | --- | --- |
