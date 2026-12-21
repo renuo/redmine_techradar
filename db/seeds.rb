@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-ROLE_PERMISSIONS = {
+role_permissions = {
   'Tech Radar Entwickler' => [:view_tech_radar, :rate_technologies],
   'Tech Radar Sales' => [:view_tech_radar]
 }.freeze
 
-ROLE_PERMISSIONS.each do |name, permissions|
+role_permissions.each do |name, permissions|
   Role.find_or_initialize_by(name: name)
     .update!(permissions: permissions, assignable: true)
 end
@@ -56,12 +56,12 @@ if Rails.env.local?
     p.name = 'Tech Radar'
   end
 
-  TEST_USERS = {
+  test_users = {
     'techradar_dev' => { lastname: 'Entwickler', role: 'Tech Radar Entwickler' },
     'techradar_sales' => { lastname: 'Sales', role: 'Tech Radar Sales' }
   }.freeze
 
-  TEST_USERS.each do |login, attrs|
+  test_users.each do |login, attrs|
     user = User.find_or_create_by!(login: login) do |u|
       u.firstname = 'Tech Radar'
       u.lastname = attrs[:lastname]
@@ -73,7 +73,7 @@ if Rails.env.local?
 
     unless Member.exists?(user: user, project: project)
       Member.create!(user: user, project: project,
-                     roles: [Role.find_by(name: attrs[:role])])
+                     roles: [Role.find_by!(name: attrs[:role])])
     end
   end
 end

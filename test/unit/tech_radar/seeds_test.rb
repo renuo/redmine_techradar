@@ -32,6 +32,14 @@ module TechRadar
       assert_equal TEST_LOGINS, project.users.where(login: TEST_LOGINS).order(:login).pluck(:login)
     end
 
+    def test_development_seed_is_idempotent
+      load_seeds_in('development')
+
+      assert_no_difference [-> { User.count }, -> { Member.count }, -> { Project.count }, -> { Technology.count }] do
+        load_seeds_in('development')
+      end
+    end
+
     def test_development_seed_does_not_log_the_password
       log = StringIO.new
       Rails.stubs(:logger).returns(ActiveSupport::Logger.new(log))
@@ -45,7 +53,7 @@ module TechRadar
 
     def load_seeds_in(env)
       Rails.stubs(:env).returns(ActiveSupport::EnvironmentInquirer.new(env))
-      silence_warnings { load SEEDS }
+      load SEEDS
     end
   end
 end

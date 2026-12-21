@@ -57,7 +57,7 @@ The seed roles don't include the third permission, `manage_technologies`, which 
 
 ### Test users
 
-In the `development` and `test` environments the seed also creates a `tech-radar` project and one test user per role, each already assigned to that project. Both share the password `techradar123`. The seed never creates them in production:
+In the `development` and `test` environments the seed also creates a `tech-radar` project and one test user per role, each already assigned to that project. Both share the password `techradar123`. The seed skips them in every other environment, including production:
 
 | Login | Role | Sees |
 | --- | --- | --- |
